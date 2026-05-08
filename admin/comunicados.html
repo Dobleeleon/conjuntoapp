@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Comunicados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+<div class="container-fluid p-0">
+    <div class="row g-0">
+        <!-- Sidebar -->
+        <div class="col-auto admin-sidebar" style="min-height: 100vh;">
+            <div class="logo">Conjunto<span>App</span></div>
+            <nav class="nav flex-column">
+                <a href="index.html" class="nav-link"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+                <a href="residentes.html" class="nav-link"><i class="bi bi-people"></i> Residentes</a>
+                <a href="cartera.html" class="nav-link"><i class="bi bi-cash-stack"></i> Cartera</a>
+                <a href="pqr.html" class="nav-link"><i class="bi bi-tools"></i> PQR</a>
+                <a href="comunicados.html" class="nav-link active"><i class="bi bi-megaphone"></i> Comunicados</a>
+                <a href="reservas.html" class="nav-link"><i class="bi bi-calendar3"></i> Reservas</a>
+                <a href="acceso.html" class="nav-link"><i class="bi bi-door-open"></i> Control acceso</a>
+                <a href="reportes.html" class="nav-link"><i class="bi bi-file-earmark-bar-graph"></i> Reportes</a>
+            </nav>
+        </div>
+
+        <!-- Main content -->
+        <div class="col">
+            <div class="admin-header">
+                <h5 class="m-0">Comunicados</h5>
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-bell fs-5" onclick="showToast('Notificaciones')" style="cursor:pointer;"></i>
+                    <span>Admin</span>
+                </div>
+            </div>
+
+            <div class="p-4">
+                <button class="btn btn-primary mb-3" onclick="showToast('Nuevo comunicado - Próximamente')"><i class="bi bi-plus-circle"></i> Nuevo comunicado</button>
+
+                <div class="list-group">
+                    <div class="list-group-item" onclick="showToast('Editar comunicado')">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-danger me-2">Urgente</span>
+                                <strong>Corte de agua programado</strong>
+                                <br><small class="text-muted">Enviado a 124 residentes · Hace 2 horas</small>
+                            </div>
+                            <i class="bi bi-three-dots-vertical" onclick="event.stopPropagation(); showToast('Opciones')"></i>
+                        </div>
+                    </div>
+                    <div class="list-group-item" onclick="showToast('Editar comunicado')">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-primary me-2">Informativo</span>
+                                <strong>Asamblea ordinaria de copropietarios</strong>
+                                <br><small class="text-muted">Enviado a 124 residentes · Hace 1 día</small>
+                            </div>
+                            <i class="bi bi-three-dots-vertical" onclick="event.stopPropagation(); showToast('Opciones')"></i>
+                        </div>
+                    </div>
+                    <div class="list-group-item" onclick="showToast('Editar comunicado')">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-warning me-2">Aviso</span>
+                                <strong>Mantenimiento zona BBQ</strong>
+                                <br><small class="text-muted">Enviado a 124 residentes · Hace 3 días</small>
+                            </div>
+                            <i class="bi bi-three-dots-vertical" onclick="event.stopPropagation(); showToast('Opciones')"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+    <div id="liveToast" class="toast toast-custom" role="alert" data-bs-autohide="true" data-bs-delay="2000">
+        <div class="d-flex align-items-center p-3">
+            <i class="bi bi-info-circle-fill text-primary me-3"></i>
+            <div class="flex-grow-1"><span id="toastMessage">Mensaje</span></div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

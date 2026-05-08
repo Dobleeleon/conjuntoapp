@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ConjuntoApp - PQR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<div class="app-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div onclick="navigateTo('index.html')" style="cursor:pointer;">
+                <i class="bi bi-arrow-left fs-5"></i>
+            </div>
+            <h5 class="m-0">PQR</h5>
+            <i class="bi bi-plus-circle fs-5" onclick="showToast('Nueva solicitud - Próximamente')" style="cursor:pointer;"></i>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-3">
+    <!-- Estadisticas -->
+    <div class="row g-3 mb-4">
+        <div class="col-6">
+            <div class="card-stats warning" onclick="showToast('Solicitudes abiertas')">
+                <div class="value">2</div>
+                <div class="label"><i class="bi bi-clock-history"></i> Abiertas</div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card-stats success" onclick="showToast('Solicitudes cerradas')">
+                <div class="value">5</div>
+                <div class="label"><i class="bi bi-check-circle"></i> Cerradas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de PQR -->
+    <h6 class="text-muted mb-3"><i class="bi bi-list-ul"></i> Mis solicitudes</h6>
+    <div class="list-group">
+        <div class="list-group-item" onclick="showToast('Ver detalle PQR #0045')" role="button">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <strong>PQR #0045</strong><br>
+                    <small>Fuga en tubería del apartamento</small>
+                </div>
+                <span class="badge bg-success rounded-pill">Resuelto</span>
+            </div>
+            <small class="text-muted">Actualizado: 2 días atrás</small>
+        </div>
+        <div class="list-group-item" onclick="showToast('Ver detalle PQR #0048')" role="button">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <strong>PQR #0048</strong><br>
+                    <small>Ruido excesivo en horario nocturno</small>
+                </div>
+                <span class="badge bg-warning text-dark rounded-pill">En proceso</span>
+            </div>
+            <small class="text-muted">Actualizado: hace 1 día</small>
+        </div>
+        <div class="list-group-item" onclick="showToast('Ver detalle PQR #0050')" role="button">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <strong>PQR #0050</strong><br>
+                    <small>Luminaria del pasillo dañada</small>
+                </div>
+                <span class="badge bg-secondary rounded-pill">Recibido</span>
+            </div>
+            <small class="text-muted">Actualizado: hace 3 días</small>
+        </div>
+    </div>
+</div>
+
+<!-- Navegación inferior -->
+<div class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="bi bi-house-fill"></i>Inicio</a>
+    <a href="comunicados.html" class="nav-item"><i class="bi bi-bell"></i>Avisos</a>
+    <a href="reservas.html" class="nav-item"><i class="bi bi-calendar3"></i>Reservas</a>
+    <a href="pagos.html" class="nav-item"><i class="bi bi-credit-card"></i>Pagos</a>
+    <a href="perfil.html" class="nav-item"><i class="bi bi-person"></i>Perfil</a>
+</div>
+
+<!-- Toast -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+    <div id="liveToast" class="toast toast-custom" role="alert" data-bs-autohide="true" data-bs-delay="2000">
+        <div class="d-flex align-items-center p-3">
+            <i class="bi bi-info-circle-fill text-primary me-3"></i>
+            <div class="flex-grow-1"><span id="toastMessage">Mensaje</span></div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

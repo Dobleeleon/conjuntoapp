@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ConjuntoApp - Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<div class="app-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <div class="greeting">Buen día 👋</div>
+                <div class="name">Usuario</div>
+            </div>
+            <div class="d-flex gap-3 align-items-center">
+                <!-- Botón para ir al Panel Admin -->
+                <div onclick="navigateTo('admin/index.html')" style="cursor:pointer;" title="Panel Administrador">
+                    <i class="bi bi-shield-lock-fill fs-5 text-white"></i>
+                </div>
+                <div class="position-relative" onclick="alert('Notificaciones - Próximamente')" style="cursor:pointer;">
+                    <i class="bi bi-bell-fill fs-5"></i>
+                    <span style="position:absolute; top:-2px; right:-4px; width:10px; height:10px; background:#f44336; border-radius:50%; border:2px solid #1565c0;"></span>
+                </div>
+            </div>
+        </div>
+        <div class="badge-building">
+            <i class="bi bi-building"></i> Conjunto Robles del Norte — Apto 304
+        </div>
+    </div>
+</div>
+
+<div class="container mt-3">
+    <!-- Banner alerta -->
+    <div class="alert alert-warning border-0 rounded-3 mb-3" style="background:#fff3e0; border-left:4px solid #ff6f00;" onclick="alert('Cuota vencida: $180.000')" role="button">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <strong>Cuota vencida:</strong> $180.000 · Vence 30 de mayo
+    </div>
+
+    <!-- Tarjetas de estado -->
+    <div class="row g-3 mb-4">
+        <div class="col-6">
+            <div class="card-stats" onclick="navigateTo('pagos.html')">
+                <div class="value">$180K</div>
+                <div class="label"><i class="bi bi-credit-card"></i> Cuota pendiente</div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card-stats success" onclick="navigateTo('reservas.html')">
+                <div class="value">3</div>
+                <div class="label"><i class="bi bi-calendar-check"></i> Reservas activas</div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card-stats warning" onclick="navigateTo('pqr.html')">
+                <div class="value">2</div>
+                <div class="label"><i class="bi bi-tools"></i> PQRs abiertos</div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card-stats danger" onclick="navigateTo('comunicados.html')">
+                <div class="value">1</div>
+                <div class="label"><i class="bi bi-megaphone"></i> Aviso nuevo</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <h6 class="text-muted mb-3"><i class="bi bi-grid-3x3-gap-fill"></i> Accesos rápidos</h6>
+    <div class="row g-2 mb-4">
+        <div class="col-3"><div class="quick-btn" onclick="navigateTo('pagos.html')"><i class="bi bi-cash-coin"></i><span>Pagar</span></div></div>
+        <div class="col-3"><div class="quick-btn" onclick="navigateTo('reservas.html')"><i class="bi bi-calendar-plus"></i><span>Reservar</span></div></div>
+        <div class="col-3"><div class="quick-btn" onclick="navigateTo('pqr.html')"><i class="bi bi-chat-dots"></i><span>PQR</span></div></div>
+        <div class="col-3"><div class="quick-btn" onclick="navigateTo('acceso.html')"><i class="bi bi-door-open"></i><span>Acceso</span></div></div>
+        <div class="col-3"><div class="quick-btn" onclick="alert('Actas - Próximamente')"><i class="bi bi-file-earmark-text"></i><span>Actas</span></div></div>
+        <div class="col-3"><div class="quick-btn" onclick="navigateTo('comunicados.html')"><i class="bi bi-megaphone"></i><span>Avisos</span></div></div>
+        <div class="col-3"><div class="quick-btn" onclick="alert('Directorio - Próximamente')"><i class="bi bi-people"></i><span>Vecinos</span></div></div>
+        <div class="col-3"><div class="quick-btn" onclick="navigateTo('perfil.html')"><i class="bi bi-gear"></i><span>Config.</span></div></div>
+        <!-- Botón extra para Admin -->
+        <div class="col-3"><div class="quick-btn" onclick="navigateTo('admin/index.html')"><i class="bi bi-shield-lock-fill"></i><span>Admin</span></div></div>
+    </div>
+
+    <!-- Novedades -->
+    <h6 class="text-muted mb-3"><i class="bi bi-megaphone-fill"></i> Novedades</h6>
+    <div class="feed-item urgent" onclick="alert('Corte de agua programado para mañana')">
+        <div class="title">🔴 Corte de agua programado</div>
+        <div class="description">Mañana 8:00 AM - 12:00 PM. Almacene agua suficiente.</div>
+        <div class="time"><i class="bi bi-clock"></i> Hace 2 horas</div>
+    </div>
+    <div class="feed-item" onclick="alert('Asamblea ordinaria de copropietarios')">
+        <div class="title">📋 Asamblea ordinaria de copropietarios</div>
+        <div class="description">Sábado 7 de junio · Salón comunal · 3:00 PM</div>
+        <div class="time"><i class="bi bi-clock"></i> Hace 1 día</div>
+    </div>
+    <div class="feed-item success" onclick="alert('PQR #0045 resuelto')">
+        <div class="title">✅ PQR #0045 resuelto</div>
+        <div class="description">Fuga en tubería principal - Reparación completada</div>
+        <div class="time"><i class="bi bi-clock"></i> Hace 2 días</div>
+    </div>
+</div>
+
+<!-- Navegación inferior -->
+<div class="bottom-nav">
+    <a href="index.html" class="nav-item active"><i class="bi bi-house-fill"></i>Inicio</a>
+    <a href="comunicados.html" class="nav-item"><i class="bi bi-bell"></i>Avisos</a>
+    <a href="reservas.html" class="nav-item"><i class="bi bi-calendar3"></i>Reservas</a>
+    <a href="pagos.html" class="nav-item"><i class="bi bi-credit-card"></i>Pagos</a>
+    <a href="perfil.html" class="nav-item"><i class="bi bi-person"></i>Perfil</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin ConjuntoApp - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+<div class="container-fluid p-0">
+    <div class="row g-0">
+        <!-- Sidebar -->
+        <div class="col-auto admin-sidebar" style="min-height: 100vh;">
+            <div class="logo">Conjunto<span>App</span></div>
+            <nav class="nav flex-column">
+                <a href="index.html" class="nav-link active"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+                <a href="residentes.html" class="nav-link"><i class="bi bi-people"></i> Residentes</a>
+                <a href="cartera.html" class="nav-link"><i class="bi bi-cash-stack"></i> Cartera</a>
+                <a href="pqr.html" class="nav-link"><i class="bi bi-tools"></i> PQR</a>
+                <a href="comunicados.html" class="nav-link"><i class="bi bi-megaphone"></i> Comunicados</a>
+                <a href="reservas.html" class="nav-link"><i class="bi bi-calendar3"></i> Reservas</a>
+                <a href="acceso.html" class="nav-link"><i class="bi bi-door-open"></i> Control acceso</a>
+                <a href="reportes.html" class="nav-link"><i class="bi bi-file-earmark-bar-graph"></i> Reportes</a>
+            </nav>
+        </div>
+
+        <!-- Main content -->
+        <div class="col">
+            <div class="admin-header">
+                <h5 class="m-0">Dashboard</h5>
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-bell fs-5" onclick="showToast('Notificaciones')" style="cursor:pointer;"></i>
+                    <div class="dropdown">
+                        <div class="d-flex align-items-center gap-2" style="cursor:pointer;" data-bs-toggle="dropdown">
+                            <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 36px; height: 36px;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <span>Admin</span>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../index.html" onclick="showToast('Cambiando a app residente')"><i class="bi bi-phone"></i> App Residente</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showToast('Cerrar sesión')"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4">
+                <!-- KPIs -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3 col-6"><div class="kpi-card" onclick="showToast('Total unidades')"><div class="value">124</div><div class="label"><i class="bi bi-building"></i> Unidades</div></div></div>
+                    <div class="col-md-3 col-6"><div class="kpi-card" onclick="showToast('Porcentaje al día')"><div class="value">91%</div><div class="label"><i class="bi bi-check-circle"></i> Al día</div></div></div>
+                    <div class="col-md-3 col-6"><div class="kpi-card" onclick="showToast('Residentes morosos')"><div class="value">11</div><div class="label"><i class="bi bi-exclamation-circle"></i> Morosos</div></div></div>
+                    <div class="col-md-3 col-6"><div class="kpi-card" onclick="showToast('PQR abiertos')"><div class="value">7</div><div class="label"><i class="bi bi-tools"></i> PQR abiertos</div></div></div>
+                </div>
+
+                <!-- Tabla y notificaciones -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-3"><i class="bi bi-table"></i> Últimos pagos</h6>
+                        <table class="table-custom w-100">
+                            <thead><tr><th>Residente</th><th>Apto</th><th>Valor</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                <tr onclick="showToast('Detalle pago A. García')"><td>A. García</td><td>101</td><td>$180K</td><td><span class="badge-success">Pagado</span></td></tr>
+                                <tr onclick="showToast('Detalle pago J. Torres')"><td>J. Torres</td><td>208</td><td>$180K</td><td><span class="badge-warning">Pendiente</span></td></tr>
+                                <tr onclick="showToast('Detalle pago M. Rodríguez')"><td>M. Rodríguez</td><td>312</td><td>$180K</td><td><span class="badge-danger">Vencido</span></td></tr>
+                                <tr onclick="showToast('Detalle pago C. López')"><td>C. López</td><td>405</td><td>$180K</td><td><span class="badge-success">Pagado</span></td></tr>
+                                <tr onclick="showToast('Detalle pago D. Pérez')"><td>D. Pérez</td><td>512</td><td>$180K</td><td><span class="badge-warning">Pendiente</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-3"><i class="bi bi-bell-fill"></i> Notificaciones recientes</h6>
+                        <div class="notif-panel">
+                            <div class="notif-item" onclick="showToast('Corte de agua')">
+                                <div class="notif-icon ni-red"><i class="bi bi-droplet-fill"></i></div>
+                                <div class="notif-text"><div class="nt">Corte de agua programado</div><div class="ns">Enviado a 124 residentes · 2h</div></div>
+                            </div>
+                            <div class="notif-item" onclick="showToast('Recordatorio pagos')">
+                                <div class="notif-icon ni-amber"><i class="bi bi-cash"></i></div>
+                                <div class="notif-text"><div class="nt">Recordatorio de pago</div><div class="ns">11 morosos notificados · 5h</div></div>
+                            </div>
+                            <div class="notif-item" onclick="showToast('Asamblea')">
+                                <div class="notif-icon ni-blue"><i class="bi bi-calendar-event"></i></div>
+                                <div class="notif-text"><div class="nt">Asamblea confirmada</div><div class="ns">Confirmaron 48 residentes · 1d</div></div>
+                            </div>
+                            <div class="notif-item" onclick="showToast('PQR cerrado')">
+                                <div class="notif-icon ni-green"><i class="bi bi-check-circle"></i></div>
+                                <div class="notif-text"><div class="nt">PQR #0045 cerrado</div><div class="ns">Fuga reparada · 2d</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+    <div id="liveToast" class="toast toast-custom" role="alert" data-bs-autohide="true" data-bs-delay="2000">
+        <div class="d-flex align-items-center p-3">
+            <i class="bi bi-info-circle-fill text-primary me-3"></i>
+            <div class="flex-grow-1"><span id="toastMessage">Mensaje</span></div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
